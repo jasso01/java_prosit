@@ -1,19 +1,21 @@
 package org.example;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
-public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe> {
+public class SocieteArrayList implements IGestion<Employe> {
 
-    private List<Employe> listeEmployes = new ArrayList<>();
+    private List<Employe> liste = new ArrayList<>();
 
     @Override
     public void ajouterEmploye(Employe e) {
-        listeEmployes.add(e);
+        liste.add(e);
     }
 
     @Override
     public boolean rechercherEmploye(String nom) {
-        for (Employe e : listeEmployes) {
+        for (Employe e : liste) {
             if (e.getNom().equalsIgnoreCase(nom)) {
                 return true;
             }
@@ -23,40 +25,39 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
 
     @Override
     public boolean rechercherEmploye(Employe e) {
-        return listeEmployes.contains(e);
+        return liste.contains(e);
     }
 
     @Override
     public void supprimerEmploye(Employe e) {
-        listeEmployes.remove(e);
+        liste.remove(e);
     }
 
     @Override
     public void displayEmploye() {
-        for (Employe e : listeEmployes) {
+        for (Employe e : liste) {
             System.out.println(e);
         }
     }
 
     @Override
     public void trierEmployeParId() {
-        Collections.sort(listeEmployes);
+        liste.sort(null);
     }
 
     @Override
     public void trierEmployeParNomDépartementEtGrade() {
-        Comparator<Employe> comparator = Comparator
-                .comparing(Employe::getNomDepartement)
-                .thenComparing(Employe::getGrade)
-                .thenComparing(Employe::getNom);
-        Collections.sort(listeEmployes, comparator);
+        liste.sort(
+                Comparator.comparing(Employe::getNomDepartement)
+                        .thenComparing(Employe::getGrade)
+                        .thenComparing(Employe::getNom)
+        );
     }
 
-    @Override
-    public List<Employe> rechercherParDepartement(String nomDepartement) {
+    public List<Employe> rechercherParDepartement(String dep) {
         List<Employe> result = new ArrayList<>();
-        for (Employe e : listeEmployes) {
-            if (e.getNomDepartement().equalsIgnoreCase(nomDepartement)) {
+        for (Employe e : liste) {
+            if (e.getNomDepartement().equalsIgnoreCase(dep)) {
                 result.add(e);
             }
         }
