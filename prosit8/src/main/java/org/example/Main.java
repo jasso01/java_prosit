@@ -1,41 +1,32 @@
 package org.example;
 
-import java.util.List;
-
 public class Main {
     public static void main(String[] args) {
-        SocieteArrayList societe = new SocieteArrayList();
 
-        Employe e1 = new Employe(3, "ben dkhil ", "jasser", "RH", 2);
-        Employe e2 = new Employe(1, "houri", "dhia", "IT", 1);
-        Employe e3 = new Employe(4, "hamiz", "mahdi", "Finance", 3);
-        Employe e4 = new Employe(2, "jazi", "kabil", "IT", 2);
-        Employe e5 = new Employe(5, "gafsi", "Nour", "Finance", 2);
+        DepartementHashSet dhs = new DepartementHashSet();
 
-        societe.ajouterEmploye(e1);
-        societe.ajouterEmploye(e2);
-        societe.ajouterEmploye(e3);
-        societe.ajouterEmploye(e4);
-        societe.ajouterEmploye(e5);
+        Departement d1 = new Departement(3, "IT", 20);
+        Departement d2 = new Departement(1, "Finance", 15);
+        Departement d3 = new Departement(4, "Marketing", 10);
+        Departement d4 = new Departement(2, "RH", 8);
+        Departement d5 = new Departement(5, "IT", 25);
 
-        System.out.println(" Liste initiale :");
-        societe.displayEmploye();
+        dhs.ajouterDepartement(d1);
+        dhs.ajouterDepartement(d2);
+        dhs.ajouterDepartement(d3);
+        dhs.ajouterDepartement(d4);
+        dhs.ajouterDepartement(d5);
 
-        System.out.println("\n=== Tri par ID (naturel) :");
-        societe.trierEmployeParId();
-        societe.displayEmploye();
+        System.out.println("Liste initiale :");
+        dhs.afficherDepartements();
 
-        System.out.println("\n=== Tri par Département, Grade et Nom =");
-        societe.trierEmployeParNomDépartementEtGrade();
-        societe.displayEmploye();
+        System.out.println("\n Recherche par nom 'IT' :");
+        System.out.println(dhs.rechercherDepartement("IT") ? "Trouvé" : "Non trouvé");
 
-        System.out.println("\n=== Recherche par nom 'houri' ===");
-        System.out.println(societe.rechercherEmploye("houri") ? "Trouvé" : "Non trouvé");
+        System.out.println("\n Tri par ID :");
+        dhs.trierDepartementsParId();
 
-        System.out.println("\n=== Recherche par département 'IT' ===");
-        List<Employe> listIT = societe.rechercherParDepartement("IT");
-        for (Employe e : listIT) {
-            System.out.println(e);
-        }
+        System.out.println("\n Tri par Nom puis Nombre Employés :");
+        dhs.trierDepartementsParNomEtNombreEmployes();
     }
 }
