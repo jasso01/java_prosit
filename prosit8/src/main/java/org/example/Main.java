@@ -1,32 +1,25 @@
 package org.example;
 
+import org.example.AffectationTreeMap;
+import org.example.Departement;
+import org.example.Employe;
+
 public class Main {
     public static void main(String[] args) {
 
-        DepartementHashSet dhs = new DepartementHashSet();
+        Employe e1 = new Employe(1, "djo");
+        Employe e2 = new Employe(2, "kabil");
+        Employe e3 = new Employe(3, "jasser");
 
-        Departement d1 = new Departement(3, "IT", 20);
-        Departement d2 = new Departement(1, "Finance", 15);
-        Departement d3 = new Departement(4, "Marketing", 10);
-        Departement d4 = new Departement(2, "RH", 8);
-        Departement d5 = new Departement(5, "IT", 25);
+        Departement d1 = new Departement(101, "Informatique");
+        Departement d2 = new Departement(102, "Comptabilité");
 
-        dhs.ajouterDepartement(d1);
-        dhs.ajouterDepartement(d2);
-        dhs.ajouterDepartement(d3);
-        dhs.ajouterDepartement(d4);
-        dhs.ajouterDepartement(d5);
+        AffectationTreeMap a = new AffectationTreeMap();
 
-        System.out.println("Liste initiale :");
-        dhs.afficherDepartements();
+        a.ajouterEmployeDepartement(e2, d2);
+        a.ajouterEmployeDepartement(e1, d1);
+        a.ajouterEmployeDepartement(e3, d1);
 
-        System.out.println("\n Recherche par nom 'IT' :");
-        System.out.println(dhs.rechercherDepartement("IT") ? "Trouvé" : "Non trouvé");
-
-        System.out.println("\n Tri par ID :");
-        dhs.trierDepartementsParId();
-
-        System.out.println("\n Tri par Nom puis Nombre Employés :");
-        dhs.trierDepartementsParNomEtNombreEmployes();
+        a.afficherEmployesEtDepartements();
     }
 }
